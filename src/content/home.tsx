@@ -65,7 +65,7 @@ const homeContent: HomeContent = {
 		id: "home",
 		heading: (
 			<>
-				<span className="text-[#00a0dc]">JOHN GHIOCA'S</span> PORTFOLIO
+				<span className="text-[#00a0dc]">JOHN GHIOCA&apos;S</span> PORTFOLIO
 			</>
 		),
 		body: <>Below are some of the companies John has built experiences for.</>,
