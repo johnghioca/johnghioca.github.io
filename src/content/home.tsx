@@ -56,7 +56,6 @@ const homeContent: HomeContent = {
 		"John Ghioca is a full-stack developer specializing in React, TypeScript, Next.js, Express.js, Node.js, PostgreSQL, and scalable web applications. Explore his portfolio and experience.",
 	brandName: "John Ghioca",
 	navLinks: [
-		{ href: "#home", label: "HOME" },
 		{ href: "#portfolio", label: "PORTFOLIO" },
 		{ href: "#about", label: "ABOUT" },
 		{ href: "#contact", label: "CONTACT" },

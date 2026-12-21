@@ -3,6 +3,7 @@ import { Brand } from "@/components/molecules/Brand";
 import { MenuToggle } from "@/components/molecules/MenuToggle";
 import { NavItem } from "@/components/molecules/NavItem";
 import type { NavLink } from "@/content/home";
+import { A } from "@/components/atoms/A";
 
 type HeaderProps = {
 	brandName: string;
@@ -25,7 +26,7 @@ const Header = ({ brandName, navLinks }: HeaderProps) => {
 					<Brand>{brandName}</Brand>
 					<MenuToggle isOpen={isOpen} onToggle={() => setIsOpen(!isOpen)} />
 				</div>
-				<nav className="xl:w-5/12">
+				<nav className="xl:w-4/12">
 					<ul
 						className={`${
 							isOpen ? "max-h-56" : "max-h-0"
