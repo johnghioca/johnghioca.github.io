@@ -13,7 +13,7 @@ const AboutSection = ({ id, title, paragraphs }: AboutSectionProps) => {
 		<Section id={id}>
 			<Heading>{title}</Heading>
 			{paragraphs.map((paragraph) => (
-				<Paragraph key={`${id}-${paragraph}`} className="my-4">
+				<Paragraph key={`${id}-${paragraph}`} className="my-4 md:my-6">
 					{paragraph}
 				</Paragraph>
 			))}

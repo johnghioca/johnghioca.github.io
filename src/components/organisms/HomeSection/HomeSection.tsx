@@ -12,12 +12,10 @@ type HomeSectionProps = {
 const HomeSection = ({ id, heading, body }: HomeSectionProps) => {
 	return (
 		<Section id={id}>
-			<Heading className="text-3xl text-center text-balance mx-0 my-5">
+			<Heading className="text-3xl md:text-6xl text-center text-balance mx-0 my-5">
 				{heading}
 			</Heading>
-			<Paragraph className="text-lg text-balance text-center my-5">
-				{body}
-			</Paragraph>
+			<Paragraph className="text-balance text-center my-5">{body}</Paragraph>
 		</Section>
 	);
 };
