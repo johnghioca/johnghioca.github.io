@@ -9,7 +9,7 @@ const Footer = ({ linkedIn, gitHub, startYear, name }: FooterProps) => {
 	const currentYear = new Date().getFullYear();
 
 	return (
-		<footer className="bg-black mt-14 md:mt-18">
+		<footer className="mt-14 md:mt-18">
 			<div className="text-white flex justify-between items-center mx-5 py-3 md:mx-12 xl:max-w-6xl xl:mx-auto">
 				<ul className="flex">
 					<li>
