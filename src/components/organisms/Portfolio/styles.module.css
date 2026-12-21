@@ -1,9 +1,9 @@
 .container {
-	margin: 0 12px;
+	position: absolute;
+	inset: 4rem 12px 0;
 	cursor: grab;
 	display: flex;
 	align-items: center;
-	height: 100%;
 	justify-content: center;
 }
 
