@@ -5,10 +5,7 @@ type SectionProps = React.ComponentPropsWithoutRef<"section">;
 const Section = ({ className = "", children, ...otherProps }: SectionProps) => {
 	return (
 		<section
-			className={twMerge(
-				"p-4 rounded-lg h-dvh flex flex-col justify-center",
-				className,
-			)}
+			className={twMerge("h-dvh flex flex-col justify-center", className)}
 			{...otherProps}
 		>
 			<div>{children}</div>
