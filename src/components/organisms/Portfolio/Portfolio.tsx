@@ -82,7 +82,7 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 	);
 
 	return (
-		<Section id={id} className="relative overflow-hidden h-[500px]">
+		<Section id={id} className="relative block scroll-mt-16">
 			<Heading>{title}</Heading>
 
 			<div className={styles.container}>

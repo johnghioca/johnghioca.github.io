@@ -10,7 +10,10 @@ const Label = ({
 }: LabelProps) => {
 	return (
 		<label
-			className={twMerge("block font-bold", className)}
+			className={twMerge(
+				"block font-bold md:text-2xl md:font-normal md:leading-10",
+				className,
+			)}
 			htmlFor={htmlFor}
 			{...otherProps}
 		>

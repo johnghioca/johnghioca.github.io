@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { A } from "@/components/atoms/A";
 import { Brand } from "@/components/molecules/Brand";
 import { MenuToggle } from "@/components/molecules/MenuToggle";
 import { NavItem } from "@/components/molecules/NavItem";
@@ -22,10 +23,15 @@ const Header = ({ brandName, navLinks }: HeaderProps) => {
 		<header className="bg-black fixed top-0 left-0 right-0 z-10">
 			<div className="xl:max-w-6xl xl:mx-auto xl:flex xl:items-center xl:justify-between">
 				<div className="h-16 flex items-center justify-between mx-5 md:mx-12 xl:mx-0">
-					<Brand>{brandName}</Brand>
+					<A
+						href="#home"
+						className="h-10 leading-10 border-0 bg-transparent text-left xl:h-10 xl:leading-10"
+					>
+						<Brand>{brandName}</Brand>
+					</A>
 					<MenuToggle isOpen={isOpen} onToggle={() => setIsOpen(!isOpen)} />
 				</div>
-				<nav className="xl:w-5/12">
+				<nav className="xl:w-4/12">
 					<ul
 						className={`${
 							isOpen ? "max-h-56" : "max-h-0"

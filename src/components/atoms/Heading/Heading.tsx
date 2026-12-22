@@ -5,7 +5,10 @@ type HeadingProps = React.ComponentPropsWithoutRef<"h2">;
 const Heading = ({ className = "", children, ...otherProps }: HeadingProps) => {
 	return (
 		<h2
-			className={twMerge("font-serif font-bold text-2xl", className)}
+			className={twMerge(
+				"font-serif font-bold text-2xl md:text-5xl",
+				className,
+			)}
 			{...otherProps}
 		>
 			{children}

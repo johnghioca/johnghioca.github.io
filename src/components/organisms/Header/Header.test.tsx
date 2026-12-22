@@ -13,9 +13,13 @@ test("Header toggles menu and closes on narrow nav click", () => {
 		value: 800,
 	});
 	render(<Header brandName="John Ghioca" navLinks={navLinks} />);
+	const brandLink = screen.getByRole("link", { name: "John Ghioca" });
 	expect(
 		screen.getByRole("heading", { level: 1, name: "John Ghioca" }),
 	).toBeDefined();
+	expect(brandLink).toHaveProperty("href", expect.stringContaining("#home"));
+	expect(brandLink.querySelector("h1")).not.toBeNull();
+	expect(brandLink.className).toContain("xl:h-10");
 
 	const toggle = screen.getByRole("button", { name: "Open mobile menu" });
 	fireEvent.click(toggle);

@@ -1,3 +1,5 @@
+import { twMerge } from "tailwind-merge";
+
 type ParagraphProps = React.ComponentPropsWithoutRef<"p">;
 
 const Paragraph = ({
@@ -6,7 +8,10 @@ const Paragraph = ({
 	...otherProps
 }: ParagraphProps) => {
 	return (
-		<p className={className} {...otherProps}>
+		<p
+			className={twMerge("md:text-2xl md:leading-10", className)}
+			{...otherProps}
+		>
 			{children}
 		</p>
 	);

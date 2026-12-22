@@ -56,7 +56,6 @@ const homeContent: HomeContent = {
 		"John Ghioca is a full-stack developer specializing in React, TypeScript, Next.js, Express.js, Node.js, PostgreSQL, and scalable web applications. Explore his portfolio and experience.",
 	brandName: "John Ghioca",
 	navLinks: [
-		{ href: "#home", label: "HOME" },
 		{ href: "#portfolio", label: "PORTFOLIO" },
 		{ href: "#about", label: "ABOUT" },
 		{ href: "#contact", label: "CONTACT" },
@@ -65,7 +64,7 @@ const homeContent: HomeContent = {
 		id: "home",
 		heading: (
 			<>
-				<span className="text-[#00a0dc]">JOHN GHIOCA'S</span> PORTFOLIO
+				<span className="text-[#00a0dc]">JOHN GHIOCA&apos;S</span> PORTFOLIO
 			</>
 		),
 		body: <>Below are some of the companies John has built experiences for.</>,
@@ -115,14 +114,14 @@ const homeContent: HomeContent = {
 			{
 				id: "name",
 				name: "name",
-				label: "Your Name",
+				label: "Name",
 				placeholder: "Name",
 				required: true,
 			},
 			{
 				id: "email",
 				name: "email",
-				label: "Your Email Address",
+				label: "E-mail",
 				type: "email",
 				placeholder: "email@domain.com",
 				required: true,
@@ -131,7 +130,7 @@ const homeContent: HomeContent = {
 				as: "textarea",
 				id: "message",
 				name: "message",
-				label: "Your Message",
+				label: "Message",
 				placeholder: "Enter your message",
 				required: true,
 			},
