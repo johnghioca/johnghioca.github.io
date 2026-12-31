@@ -13,10 +13,10 @@ type PortfolioProps = {
 };
 
 const Portfolio = ({ id, title, cards }: PortfolioProps) => {
-	const cardImages = cards.map((name) => `url(/images/${name}.svg)`);
-	const cardLabels = cards.map(
-		(name) => `${name.replaceAll("-", " ")} portfolio card`,
-	);
+	const cardData = cards.map((name) => ({
+		image: `url(/images/${name}.svg)`,
+		label: `${name.replaceAll("-", " ")} portfolio card`,
+	}));
 
 	const styledDeck = styles.deck;
 	const styledContent = styles.content;
@@ -93,10 +93,10 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 							className={styledContent}
 							{...bind(i)}
 							role="img"
-							aria-label={cardLabels[i]}
+							aria-label={cardData[i].label}
 							style={{
 								transform: interpolate([rot, scale], trans),
-								backgroundImage: cardImages[i],
+								backgroundImage: cardData[i].image,
 							}}
 						/>
 					</animated.div>
