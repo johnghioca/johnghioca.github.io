@@ -1,5 +1,5 @@
 import { animated, to as interpolate, useSprings } from "@react-spring/web";
-import { useState } from "react";
+import { useRef } from "react";
 import { useDrag } from "react-use-gesture";
 import { Heading } from "@/components/atoms/Heading";
 import { Section } from "@/components/atoms/Section";
@@ -13,10 +13,10 @@ type PortfolioProps = {
 };
 
 const Portfolio = ({ id, title, cards }: PortfolioProps) => {
-	const cardImages = cards.map((name) => `url(/images/${name}.svg)`);
-	const cardLabels = cards.map(
-		(name) => `${name.replaceAll("-", " ")} portfolio card`,
-	);
+	const cardData = cards.map((name) => ({
+		image: `url(/images/${name}.svg)`,
+		label: `${name.replaceAll("-", " ")} portfolio card`,
+	}));
 
 	const styledDeck = styles.deck;
 	const styledContent = styles.content;
@@ -36,7 +36,7 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 		}deg) rotateZ(${r}deg) scale(${s})`;
 
 	// This is being used down there in the view, it interpolates rotation and scale into a css transform
-	const [gone] = useState(() => new Set()); // The set flags all the CARDS that are flicked out
+	const gone = useRef(new Set<number>());
 	const [props, api] = useSprings(cards.length, (i) => ({
 		...to(i),
 		from: from(),
@@ -46,10 +46,10 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 		({ args: [index], down, movement: [mx], direction: [xDir], velocity }) => {
 			const trigger = velocity > 0.02; // If you flick hard enough it should trigger the card to fly out
 			const dir = xDir < 0 ? -1 : 1; // Direction should either point left or right
-			if (!down && trigger) gone.add(index); // If button/finger's up and trigger velocity is reached, we flag the card ready to fly out
+			if (!down && trigger) gone.current.add(index); // If button/finger's up and trigger velocity is reached, we flag the card ready to fly out
 			api.start((i) => {
 				if (index !== i) return; // We're only interested in changing spring-data for the current spring
-				const isGone = gone.has(index);
+				const isGone = gone.current.has(index);
 				// When a card is gone it flys out left or right, otherwise goes back to zero
 				let x = 0;
 				if (isGone) {
@@ -73,9 +73,9 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 					config: { friction: 50, tension },
 				};
 			});
-			if (!down && gone.size === cards.length)
+			if (!down && gone.current.size === cards.length)
 				setTimeout(() => {
-					gone.clear();
+					gone.current.clear();
 					api.start((i) => to(i));
 				}, 600);
 		},
@@ -93,10 +93,10 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 							className={styledContent}
 							{...bind(i)}
 							role="img"
-							aria-label={cardLabels[i]}
+							aria-label={cardData[i].label}
 							style={{
 								transform: interpolate([rot, scale], trans),
-								backgroundImage: cardImages[i],
+								backgroundImage: cardData[i].image,
 							}}
 						/>
 					</animated.div>
