@@ -29,7 +29,10 @@ const Header = ({ brandName, navLinks }: HeaderProps) => {
 					>
 						<Brand>{brandName}</Brand>
 					</A>
-					<MenuToggle isOpen={isOpen} onToggle={() => setIsOpen((open) => !open)} />
+					<MenuToggle
+						isOpen={isOpen}
+						onToggle={() => setIsOpen((open) => !open)}
+					/>
 				</div>
 				<nav className="xl:w-4/12">
 					<ul
