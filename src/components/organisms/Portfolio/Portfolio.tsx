@@ -265,7 +265,7 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 			id={id}
 			className="relative block scroll-mt-32 h-dvh justify-start"
 		>
-			<Heading className="relative z-30 pt-12 pb-12 text-center">
+			<Heading className="py-12 text-center">
 				{title}
 			</Heading>
 
