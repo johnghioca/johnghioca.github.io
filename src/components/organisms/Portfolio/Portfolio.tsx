@@ -258,7 +258,7 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 			<Heading className="text-center">{title}</Heading>
 
 			<fieldset
-				className="absolute inset-x-3 top-[calc(50%-8rem)] bottom-auto m-0 flex h-87.5 min-w-0 -translate-y-1/2 items-center justify-center overflow-visible border-0 p-0"
+				className="absolute inset-x-3 top-[calc(50%-7rem)] bottom-auto m-0 flex h-87.5 min-w-0 -translate-y-1/2 items-center justify-center overflow-visible border-0 p-0"
 				data-testid="portfolio-card-stack"
 				ref={containerRef}
 			>
