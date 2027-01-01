@@ -47,7 +47,7 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 			);
 			const total = elements.length;
 			const center = (total - 1) / 2;
-			const rotationStep = total > 1 ? Math.min(5, 28 / (total - 1)) : 0;
+			const rotationStep = total > 1 ? Math.min(5, 18 / (total - 1)) : 0;
 			let fanned = false;
 			let active: number | null = null;
 			let falling = 0;
