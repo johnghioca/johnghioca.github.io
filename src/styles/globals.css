@@ -10,7 +10,11 @@ html {
 	}
 }
 
+html,
 body {
 	background-color: black;
+}
+
+body {
 	overflow-x: hidden;
 }
