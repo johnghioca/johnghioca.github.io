@@ -29,7 +29,7 @@ const getSpacing = (container: HTMLElement, total: number) =>
 				0,
 				Math.min(
 					MAX_FAN_SPACING,
-					(container.clientWidth - CARD_WIDTH) / (total - 1),
+					(container.clientWidth - CARD_WIDTH - 80) / (total - 1),
 				),
 			)
 		: 0;
