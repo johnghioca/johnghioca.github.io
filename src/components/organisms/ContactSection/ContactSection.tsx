@@ -25,7 +25,10 @@ const ContactSection = ({
 	submitLabel,
 }: ContactSectionProps) => {
 	return (
-		<Section id={id} className="h-[calc(100dvh-8rem)] md:h-[calc(100dvh-9rem)]">
+		<Section
+			id={id}
+			className="min-h-[calc(100vh-4.5rem)] supports-[min-height:100svh]:min-h-[calc(100svh-4.5rem)]"
+		>
 			<Heading>{title}</Heading>
 			<form
 				className="m-0 px-0 pt-4 md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-2"

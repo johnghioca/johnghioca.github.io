@@ -6,7 +6,7 @@ const Section = ({ className = "", children, ...otherProps }: SectionProps) => {
 	return (
 		<section
 			className={twMerge(
-				"min-h-screen supports-[min-height:100dvh]:min-h-dvh flex flex-col justify-center",
+				"py-4 min-h-screen supports-[min-height:100svh]:min-h-svh flex flex-col justify-center",
 				className,
 			)}
 			{...otherProps}

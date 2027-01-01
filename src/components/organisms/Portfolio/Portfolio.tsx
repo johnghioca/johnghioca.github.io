@@ -29,7 +29,7 @@ const getSpacing = (container: HTMLElement, total: number) =>
 				0,
 				Math.min(
 					MAX_FAN_SPACING,
-					(container.clientWidth - CARD_WIDTH - 80) / (total - 1),
+					(container.clientWidth - CARD_WIDTH - 60) / (total - 1),
 				),
 			)
 		: 0;
@@ -47,7 +47,7 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 			);
 			const total = elements.length;
 			const center = (total - 1) / 2;
-			const rotationStep = total > 1 ? Math.min(5, 28 / (total - 1)) : 0;
+			const rotationStep = total > 1 ? Math.min(5, 18 / (total - 1)) : 0;
 			let fanned = false;
 			let active: number | null = null;
 			let falling = 0;
@@ -56,11 +56,10 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 
 			const getPosition = (index: number) => {
 				if (!fanned) {
-					const rotation = -10 + ((index * 37) % 20);
 					return {
 						x: 0,
 						y: -index,
-						rotation,
+						rotation: 0,
 						scaleX: 1,
 						scaleY: TILT,
 					};
@@ -208,9 +207,6 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 						{ autoAlpha: 0, duration: FADE_DURATION, ease: "none" },
 						FALL_DURATION * 0.75,
 					);
-
-				// Raise the card now under a stationary mouse.
-				if (event.detail > 0) setActive(pickCard(event.clientX));
 			});
 
 			elements.forEach((element, index) => {
@@ -251,21 +247,18 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 	);
 
 	return (
-		<Section
-			id={id}
-			className="relative block scroll-mt-32 h-dvh justify-start"
-		>
-			<Heading className="text-center">{title}</Heading>
+		<Section id={id} className="relative overflow-x-clip">
+			<Heading className="relative shrink-0 pt-16 text-center">{title}</Heading>
 
 			<fieldset
-				className="absolute inset-x-3 top-[calc(50%-7rem)] bottom-auto m-0 flex h-87.5 min-w-0 -translate-y-1/2 items-center justify-center overflow-visible border-0 p-0"
+				className="relative mx-3 mt-10 mb-0 flex h-87.5 min-w-0 shrink-0 items-center justify-center overflow-visible border-0 p-0"
 				data-testid="portfolio-card-stack"
 				ref={containerRef}
 			>
 				<legend className="sr-only">Portfolio card stack</legend>
 				{cards.map((name, index) => (
 					<button
-						className="absolute flex h-87.5 w-62.5 cursor-pointer touch-manipulation appearance-none items-center justify-center rounded-[10px] border-0 bg-white bg-size-[80%] bg-center bg-no-repeat p-0 shadow-xl will-change-[transform,opacity] focus-visible:[outline:3px_solid_#00a0dc] focus-visible:outline-offset-4"
+						className="absolute flex h-87.5 w-62.5 cursor-pointer touch-manipulation appearance-none items-center justify-center rounded-[10px] border-0 bg-white bg-size-[80%] bg-center bg-no-repeat p-0 shadow-2xl will-change-[transform,opacity] focus-visible:[outline:3px_solid_#00a0dc] focus-visible:outline-offset-4"
 						data-portfolio-card
 						key={name}
 						type="button"

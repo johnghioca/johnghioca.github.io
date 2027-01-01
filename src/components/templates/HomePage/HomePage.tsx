@@ -15,7 +15,7 @@ const HomePage = ({ content }: HomePageProps) => {
 		<div className="text-white font-sans">
 			<Header brandName={content.brandName} navLinks={content.navLinks} />
 			<main>
-				<div className="mx-5 md:mx-12 xl:max-w-6xl xl:mx-auto">
+				<div className="mx-5 md:mx-12 xl:max-w-7xl xl:mx-auto">
 					<HomeSection {...content.home} />
 					<Portfolio {...content.portfolio} />
 					<AboutSection {...content.about} />

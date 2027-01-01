@@ -10,8 +10,11 @@ html {
 	}
 }
 
+html,
 body {
 	background-color: black;
-	padding-top: 64px;
+}
+
+body {
 	overflow-x: hidden;
 }
