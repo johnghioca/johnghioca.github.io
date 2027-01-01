@@ -99,8 +99,7 @@ test("renders accessible cards in an initial staggered deck", () => {
 	renderPortfolio(["a", "b", "c", "d", "e"]);
 
 	const heading = screen.getByRole("heading", { name: "PORTFOLIO" });
-	expect(heading.className).toContain("pt-12");
-	expect(heading.className).toContain("pb-12");
+	expect(heading.className).toContain("py-12");
 	expect(screen.getAllByRole("button")).toHaveLength(5);
 
 	const base = { x: 0, rotationX: 30, scale: 1 };
