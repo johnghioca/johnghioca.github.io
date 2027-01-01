@@ -45,7 +45,6 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 			const total = elements.length;
 			const center = (total - 1) / 2;
 			const rotationStep = total > 1 ? Math.min(5, 28 / (total - 1)) : 0;
-			const dismissed = new Set<number>();
 			let fanned = false;
 			let active: number | null = null;
 			let falling = 0;
@@ -79,7 +78,7 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 
 			const layout = (duration = fanned ? 0.5 : 0.3, ease = "power2.out") => {
 				elements.forEach((element, index) => {
-					if (dismissed.has(index)) return;
+					if (element.disabled) return;
 
 					gsap.set(element, {
 						zIndex: fanned && index === active ? total + 1 : index + 1,
@@ -109,7 +108,7 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 				for (let index = 0; index < total; index++) {
 					const left = (index - center) * spacing - CARD_WIDTH / 2;
 					if (
-						!dismissed.has(index) &&
+						!elements[index].disabled &&
 						pointerX >= left &&
 						pointerX <= left + CARD_WIDTH
 					) {
@@ -125,7 +124,6 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 					: null;
 
 			const redeal = contextSafe(() => {
-				dismissed.clear();
 				active = null;
 
 				elements.forEach((element, index) => {
@@ -175,31 +173,25 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 				if (!card) return;
 
 				const index = elements.indexOf(card);
-				if (dismissed.has(index)) return;
-
-				dismissed.add(index);
+				card.disabled = true;
 				falling += 1;
 				if (active === index) active = null;
 
 				// Keyboard activation: move focus to the next card on top.
 				if (event.detail === 0) {
-					[...elements]
-						.reverse()
-						.find((el) => !dismissed.has(elements.indexOf(el)))
-						?.focus();
+					elements.findLast((el) => !el.disabled)?.focus();
 				}
-				card.disabled = true;
 
 				gsap.killTweensOf(card);
 				gsap.set(card, {
-					zIndex: total + 1 + dismissed.size,
+					zIndex: total + 1 + falling,
 					pointerEvents: "none",
 				});
 				gsap
 					.timeline({
 						onComplete: contextSafe(() => {
 							falling -= 1;
-							if (falling === 0 && dismissed.size === total) redeal();
+							if (!falling && elements.every((el) => el.disabled)) redeal();
 						}),
 					})
 					.to(card, {
@@ -225,33 +217,31 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 				gsap.set(element, getPosition(index));
 			});
 
-			const setFanned = contextSafe((next: boolean) => {
-				fanned = next;
-				layout(undefined, next ? "back.out(1.4)" : "power1.inOut");
+			const sync = contextSafe(({ isActive }: ScrollTrigger) => {
+				fanned = isActive;
+				layout(undefined, isActive ? "back.out(1.4)" : "power1.inOut");
 			});
 
 			ScrollTrigger.create({
 				trigger: container.closest("section") ?? container,
 				start: "top 60%",
 				end: "bottom 40%",
-				onToggle: (self) => setFanned(self.isActive),
+				onToggle: sync,
 				// Covers loading mid-page and recalculates spacing on resize.
-				onRefresh: (self) => setFanned(self.isActive),
+				onRefresh: sync,
 			});
 
-			container.addEventListener("pointermove", handlePointerMove);
-			container.addEventListener("pointerleave", handlePointerLeave);
-			container.addEventListener("focusin", handleFocusIn);
-			container.addEventListener("focusout", handleFocusOut);
-			container.addEventListener("click", handleClick);
+			const controller = new AbortController();
+			const { signal } = controller;
+			container.addEventListener("pointermove", handlePointerMove, { signal });
+			container.addEventListener("pointerleave", handlePointerLeave, {
+				signal,
+			});
+			container.addEventListener("focusin", handleFocusIn, { signal });
+			container.addEventListener("focusout", handleFocusOut, { signal });
+			container.addEventListener("click", handleClick, { signal });
 
-			return () => {
-				container.removeEventListener("pointermove", handlePointerMove);
-				container.removeEventListener("pointerleave", handlePointerLeave);
-				container.removeEventListener("focusin", handleFocusIn);
-				container.removeEventListener("focusout", handleFocusOut);
-				container.removeEventListener("click", handleClick);
-			};
+			return () => controller.abort();
 		},
 		{
 			dependencies: [cards.join("|")],
@@ -265,7 +255,9 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 			id={id}
 			className="relative block scroll-mt-32 h-dvh justify-start"
 		>
-			<Heading className="py-12 text-center">{title}</Heading>
+			<Heading className="py-12 qtext-center">
+				{title}
+			</Heading>
 
 			<fieldset
 				className="absolute inset-x-3 top-[calc(50%-8rem)] bottom-auto m-0 flex h-87.5 min-w-0 -translate-y-1/2 items-center justify-center overflow-visible border-0 p-0"
