@@ -10,7 +10,7 @@ const Footer = ({ linkedIn, gitHub, startYear, name }: FooterProps) => {
 
 	return (
 		<footer>
-			<div className="text-white flex justify-between items-center mx-5 py-3 md:mx-12 xl:max-w-6xl xl:mx-auto">
+			<div className="text-white flex justify-between items-center mx-5 py-3 md:mx-12 xl:max-w-7xl xl:mx-auto">
 				<ul className="flex">
 					<li>
 						<a
