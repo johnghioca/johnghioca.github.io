@@ -255,7 +255,7 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 			id={id}
 			className="relative block scroll-mt-32 h-dvh justify-start"
 		>
-			<Heading className="py-12 qtext-center">{title}</Heading>
+			<Heading className="pb-24 text-center">{title}</Heading>
 
 			<fieldset
 				className="absolute inset-x-3 top-[calc(50%-8rem)] bottom-auto m-0 flex h-87.5 min-w-0 -translate-y-1/2 items-center justify-center overflow-visible border-0 p-0"
