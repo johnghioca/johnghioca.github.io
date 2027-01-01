@@ -5,7 +5,10 @@ type SectionProps = React.ComponentPropsWithoutRef<"section">;
 const Section = ({ className = "", children, ...otherProps }: SectionProps) => {
 	return (
 		<section
-			className={twMerge("h-dvh flex flex-col justify-center", className)}
+			className={twMerge(
+				"min-h-screen supports-[min-height:100dvh]:min-h-dvh flex flex-col justify-center",
+				className,
+			)}
 			{...otherProps}
 		>
 			<div>{children}</div>
