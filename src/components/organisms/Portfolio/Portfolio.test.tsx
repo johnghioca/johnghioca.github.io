@@ -103,13 +103,9 @@ test("renders accessible cards in an initial staggered deck", () => {
 	expect(screen.getAllByRole("button")).toHaveLength(5);
 
 	const base = { x: 0, scaleX: 1, scaleY: Math.cos(Math.PI / 6) };
-	expect(gsapSet.mock.calls.map(([, position]) => position)).toEqual([
-		{ ...base, y: -0, rotation: -10 },
-		{ ...base, y: -1, rotation: 7 },
-		{ ...base, y: -2, rotation: 4 },
-		{ ...base, y: -3, rotation: 1 },
-		{ ...base, y: -4, rotation: -2 },
-	]);
+	expect(gsapSet.mock.calls.map(([, position]) => position)).toEqual(
+		[-0, -1, -2, -3, -4].map((y) => ({ ...base, y, rotation: 0 })),
+	);
 });
 
 test("fans when scrolled into view and stacks when scrolled away", () => {

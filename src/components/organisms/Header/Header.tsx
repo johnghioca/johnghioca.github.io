@@ -20,7 +20,7 @@ const Header = ({ brandName, navLinks }: HeaderProps) => {
 	};
 
 	return (
-		<header className="bg-black fixed top-0 left-0 right-0 z-10">
+		<header className="bg-black fixed top-0 left-0 right-0 z-100">
 			<div className="xl:max-w-6xl xl:mx-auto xl:flex xl:items-center xl:justify-between">
 				<div className="h-16 flex items-center justify-between mx-5 md:mx-12 xl:mx-0">
 					<A
