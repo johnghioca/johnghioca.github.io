@@ -13,6 +13,9 @@ const HOVER_SCALE = 1.08;
 const FALL_DURATION = 0.576;
 const FADE_DURATION = 0.144;
 const DECK_RETURN_STAGGER = 0.05;
+// A 2D stand-in for rotateX(30deg). Safari depth-sorts 3D-rotated cards
+// and lets them cut through each other, ignoring z-index.
+const TILT = Math.cos(Math.PI / 6);
 
 type PortfolioProps = {
 	id: string;
@@ -58,9 +61,8 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 						x: 0,
 						y: -index,
 						rotation,
-						rotationX: 30,
-						rotationY: rotation / 10,
-						scale: 1,
+						scaleX: 1,
+						scaleY: TILT,
 					};
 				}
 
@@ -70,9 +72,8 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 					y: 0,
 					rotation: (index - center) * rotationStep,
 					// Only grow on hover. Moving the card away from the pointer causes flicker.
-					rotationX: isActive ? 0 : 30,
-					rotationY: 0,
-					scale: isActive ? HOVER_SCALE : 1,
+					scaleX: isActive ? HOVER_SCALE : 1,
+					scaleY: isActive ? HOVER_SCALE : TILT,
 				};
 			};
 
@@ -197,9 +198,8 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 					.to(card, {
 						y: 450,
 						rotation: 0,
-						rotationX: 30,
-						rotationY: 0,
-						scale: 1,
+						scaleX: 1,
+						scaleY: TILT,
 						duration: FALL_DURATION,
 						ease: "power2.in",
 					})
@@ -255,10 +255,10 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 			id={id}
 			className="relative block scroll-mt-32 h-dvh justify-start"
 		>
-			<Heading className="py-12 qtext-center">{title}</Heading>
+			<Heading className="text-center">{title}</Heading>
 
 			<fieldset
-				className="absolute inset-x-3 top-[calc(50%-8rem)] bottom-auto m-0 flex h-87.5 min-w-0 -translate-y-1/2 items-center justify-center overflow-visible border-0 p-0"
+				className="absolute inset-x-3 top-[calc(50%-7rem)] bottom-auto m-0 flex h-87.5 min-w-0 -translate-y-1/2 items-center justify-center overflow-visible border-0 p-0"
 				data-testid="portfolio-card-stack"
 				ref={containerRef}
 			>

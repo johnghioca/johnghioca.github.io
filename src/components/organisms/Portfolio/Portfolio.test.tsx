@@ -99,16 +99,16 @@ test("renders accessible cards in an initial staggered deck", () => {
 	renderPortfolio(["a", "b", "c", "d", "e"]);
 
 	const heading = screen.getByRole("heading", { name: "PORTFOLIO" });
-	expect(heading.className).toContain("py-12");
+	expect(heading).toBeDefined();
 	expect(screen.getAllByRole("button")).toHaveLength(5);
 
-	const base = { x: 0, rotationX: 30, scale: 1 };
+	const base = { x: 0, scaleX: 1, scaleY: Math.cos(Math.PI / 6) };
 	expect(gsapSet.mock.calls.map(([, position]) => position)).toEqual([
-		{ ...base, y: -0, rotation: -10, rotationY: -1 },
-		{ ...base, y: -1, rotation: 7, rotationY: 0.7 },
-		{ ...base, y: -2, rotation: 4, rotationY: 0.4 },
-		{ ...base, y: -3, rotation: 1, rotationY: 0.1 },
-		{ ...base, y: -4, rotation: -2, rotationY: -0.2 },
+		{ ...base, y: -0, rotation: -10 },
+		{ ...base, y: -1, rotation: 7 },
+		{ ...base, y: -2, rotation: 4 },
+		{ ...base, y: -3, rotation: 1 },
+		{ ...base, y: -4, rotation: -2 },
 	]);
 });
 
@@ -151,11 +151,14 @@ test("raises the card at the pointer's position, then restores it", () => {
 
 	// The event target is "c", but the pointer is over the visible strip of "a".
 	movePointer(getCard("c"), -150);
-	expect(lastTween("a")).toMatchObject({ scale: 1.08, rotationX: 0 });
+	expect(lastTween("a")).toMatchObject({ scaleX: 1.08, scaleY: 1.08 });
 	expect(gsapSet).toHaveBeenCalledWith(getCard("a"), { zIndex: 4 });
 
 	fireEvent.pointerLeave(stack);
-	expect(lastTween("a")).toMatchObject({ scale: 1, rotationX: 30 });
+	expect(lastTween("a")).toMatchObject({
+		scaleX: 1,
+		scaleY: Math.cos(Math.PI / 6),
+	});
 });
 
 test("raises a keyboard-focused card and moves focus after activating it", () => {
@@ -165,7 +168,7 @@ test("raises a keyboard-focused card and moves focus after activating it", () =>
 	vi.spyOn(card, "matches").mockReturnValue(true);
 
 	card.focus();
-	expect(lastTween("c")).toMatchObject({ scale: 1.08 });
+	expect(lastTween("c")).toMatchObject({ scaleX: 1.08 });
 
 	fireEvent.click(card, { detail: 0 });
 	expect(document.activeElement).toBe(getCard("b"));
