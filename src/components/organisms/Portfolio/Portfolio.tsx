@@ -251,10 +251,7 @@ const Portfolio = ({ id, title, cards }: PortfolioProps) => {
 	);
 
 	return (
-		<Section
-			id={id}
-			className="relative block scroll-mt-32 h-dvh justify-start"
-		>
+		<Section id={id} className="relative block scroll-mt-32 justify-start ">
 			<Heading className="text-center">{title}</Heading>
 
 			<fieldset
